@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N4到N1语法打卡</title>
+<meta name="claude:search" content="一个22天学完日语N4到N1语法的打卡网站。每天学习一组新语法，用前一天的语法做中译日造句复习，每7天做一次闪卡周复习，完成后盖章打卡。页面是藏青色和纸风格，打卡日历上盖红色印章。也可以叫JLPT语法学习计划、日语语法打卡表。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f4ec,#10151f);--card:light-dark(#fffdf8,#18202d);--ink:light-dark(#1b2433,#e8e6df);--mute:light-dark(#5d6675,#9aa3b2);
+--ai:light-dark(#1f3a5f,#2a4a75);--aitx:#f7f4ec;--red:light-dark(#c8342a,#ff6b5e);--line:light-dark(#e2dccd,#2b3546);--soft:light-dark(#efe9da,#202a3a);
+--n4:#3d8b6e;--n3:#2f6fb0;--n2:#8a5cc2;--n1:#c8342a;
+--jp:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;--zh:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--zh);overflow-x:clip}
+.jp{font-family:var(--jp)}
+header{background:var(--ai);color:var(--aitx);padding:28px 16px 22px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+h1{font:900 clamp(30px,5vw,46px)/1.08 var(--jp);margin:0 0 6px}
+.sub{opacity:.85;margin:0 0 18px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-end}
+.stat b{display:block;font:900 30px/1 var(--jp)}
+.stat span{font-size:13px;opacity:.8}
+.startbox{margin-left:auto;font-size:14px}
+.startbox input{font:16px var(--zh);padding:6px 8px;border-radius:6px;border:0;margin-left:6px}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.18);margin-top:18px}
+.bar i{display:block;height:100%}
+.legend{display:flex;gap:16px;font-size:13px;margin-top:6px;opacity:.9;flex-wrap:wrap}
+.cal{background:var(--card);border-bottom:1px solid var(--line);padding:18px 0 14px}
+.lvrow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px}
+.lvtag{font:900 18px var(--jp)}
+.cells{display:flex;flex-wrap:wrap;gap:8px}
+.cell{position:relative;width:74px;height:62px;white-space:nowrap;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:13px/1.25 var(--zh);cursor:pointer;padding:6px 4px;text-align:center}
+.cell b{display:block;font:700 15px var(--jp)}
+.cell.sel{border-color:var(--ink)}
+.cell.today::after{content:"今天";position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:11px;padding:0 5px;border-radius:4px;white-space:nowrap}
+.cell.wk{border-style:dashed}
+.stamp{position:absolute;inset:6px;border:3px solid var(--red);border-radius:50%;color:var(--red);font:900 20px/46px var(--jp);transform:rotate(-14deg);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.calnote{font-size:13px;color:var(--mute);margin-top:6px}
+main{padding:24px 0 60px}
+.dayhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:6px}
+.dayhead h2{font:900 clamp(26px,4vw,36px)/1.1 var(--jp);margin:0}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;color:#fff;font-size:14px}
+.nav{display:flex;gap:8px;margin-left:auto}
+button{font:15px var(--zh);border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;min-height:44px;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.pri{background:var(--ai);color:var(--aitx);border-color:var(--ai)}
+button.red{background:var(--red);color:#fff;border-color:var(--red)}
+button:disabled{opacity:.45;cursor:not-allowed}
+section{margin-top:28px}
+section>h3{font:700 21px var(--jp);margin:0 0 4px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.g{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.g.ok{border-color:var(--n4);box-shadow:inset 4px 0 0 var(--n4)}
+.gt{font:700 20px/1.3 var(--jp);margin:0 0 4px}
+.cj{font-size:13px;color:var(--mute);font-family:var(--jp)}
+.mean{margin:6px 0}
+.ex{background:var(--soft);border-radius:8px;padding:8px 10px;margin:8px 0}
+.ex .j{font:17px/1.5 var(--jp)}
+.ex .z{font-size:14px;color:var(--mute)}
+label.chk{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:15px}
+label.chk input{width:22px;height:22px;accent-color:var(--n4)}
+.q{font-size:16px;margin:6px 0}
+textarea{width:100%;font:17px/1.5 var(--jp);padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:64px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+details summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:32px}
+.aiout{white-space:pre-wrap;font-size:15px;background:var(--soft);border-radius:8px;padding:8px 10px;margin-top:8px}
+.flash{max-width:620px;margin:0 auto;text-align:center}
+.flash .gt{font-size:30px;margin:10px 0}
+.prog{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:8px 0 14px}
+.prog i{display:block;height:100%;background:var(--n3)}
+.done{border:2px solid var(--line);border-radius:12px;padding:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--card)}
+.bigstamp{width:96px;height:96px;border:5px solid var(--red);border-radius:50%;color:var(--red);font:900 22px/1.1 var(--jp);display:grid;place-items:center;transform:rotate(-12deg);text-align:center;flex:none}
+.todo{margin:0;padding-left:20px;color:var(--mute)}
+.wl{display:flex;flex-wrap:wrap;gap:8px}
+.wl span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-family:var(--jp)}
+footer{color:var(--mute);font-size:13px;padding:24px 0 40px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>N4 → N1 语法打卡</h1>
+<p class="sub">22天走完474条语法：每天学新的，用昨天的造句，每7天来一次大复习。</p>
+<div class="stats" id="stats"></div>
+<div class="bar" id="bar"></div>
+<div class="legend" id="legend"></div>
+</div></header>
+<div class="cal"><div class="wrap" id="cal"></div></div>
+<main class="wrap" id="day"></main>
+<div class="wrap"><section id="wrongs"></section>
+<section id="backup">
+<h3>备份进度</h3>
+<p class="hint">进度只保存在这个浏览器里。换设备或清缓存前，先复制备份码，到新设备粘贴导入。</p>
+<div class="row"><button id="exp">复制备份码</button><button id="imp">导入备份码</button><span id="bmsg" class="hint"></span></div>
+<textarea id="btxt" placeholder="在这里粘贴备份码后点“导入备份码”" style="margin-top:8px"></textarea>
+</section>
+<footer>语法点清单参考 riyubao.jp 的 N4–N1 语法一览；用法说明、例句与练习题为本站自写。</footer></div>
+<script>
+{
+const D=__DATA__;
+const I=D.items,DAYS=D.days,N=DAYS.length;
+const LV={N4:'var(--n4)',N3:'var(--n3)',N2:'var(--n2)',N1:'var(--n1)'};
+const K='jlpt-daka-v1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const today=ds(new Date());
+let S={start:today,stamp:{},learned:{},ans:{},wrong:{},wk:{},more:{},ai:{}};
+try{const t=JSON.parse(localStorage.getItem(K)||'null');if(t)S=Object.assign(S,t)}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const dateOf=n=>{const d=pd(S.start);d.setDate(d.getDate()+n-1);return d};
+const md=d=>(d.getMonth()+1)+'月'+d.getDate()+'日';
+const todayN=()=>Math.round((pd(today)-pd(S.start))/864e5)+1;
+const isWk=n=>n%7===0;
+const wkItems=n=>{const s=new Set();for(let k=n-6;k<n;k++)if(k>=1)DAYS[k-1].items.forEach(i=>s.add(i));Object.keys(S.wrong).forEach(i=>{if(+i<Math.max(...DAYS[n-1].items))s.add(+i)});DAYS[n-1].items.forEach(i=>s.delete(i));return[...s]};
+function seeded(arr,seed){const a=arr.slice();let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const REQ=10;
+let sample=null,cur=1;
+
+function status(n){
+  const d=DAYS[n-1],learned=d.items.filter(i=>S.learned[i]).length;
+  const prev=n>1?DAYS[n-2].items:[];const need=Math.min(REQ,prev.length);
+  const answered=prev.filter(i=>(S.ans[i]||'').trim()).length;
+  let wkDone=true,wkN=0,wkT=0;
+  if(isWk(n)){const w=wkItems(n),r=S.wk[n]||{};wkT=w.length;wkN=w.filter(i=>i in r).length;wkDone=wkN>=wkT}
+  const todo=[];
+  if(learned<d.items.length)todo.push(`新语法还有 ${d.items.length-learned} 条没勾选“学会了”`);
+  if(answered<need)todo.push(`复习造句还差 ${need-answered} 句（至少 ${need} 句）`);
+  if(!wkDone)todo.push(`周复习还剩 ${wkT-wkN} 张卡`);
+  return{learned,answered,need,wkN,wkT,todo};
+}
+
+function head(){
+  const st=Object.keys(S.stamp).length,lc=Object.keys(S.learned).length;
+  let streak=0;for(let k=1;k<=N;k++){if(S.stamp[k])streak++;else break}
+  const tn=todayN();
+  document.getElementById('stats').innerHTML=[
+    [st+'/'+N,'已打卡天数'],[lc+'/'+I.length,'已学会语法'],[tn>=1&&tn<=N?'第'+tn+'天':(tn<1?'未开始':'已结束'),'按日期今天是'],
+  ].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('')+
+  `<div class="startbox"><label for="start">开始日期</label><input type="date" id="start" value="${esc(S.start)}"></div>`;
+  const cnt={N4:0,N3:0,N2:0,N1:0},tot={N4:0,N3:0,N2:0,N1:0};
+  I.forEach((x,i)=>{tot[x[0]]++;if(S.learned[i])cnt[x[0]]++});
+  document.getElementById('bar').innerHTML=Object.keys(cnt).map(k=>`<i style="width:${cnt[k]/I.length*100}%;background:${LV[k]}"></i>`).join('');
+  document.getElementById('legend').innerHTML=Object.keys(cnt).map(k=>`<span><span style="color:${LV[k]}">■</span> ${k} ${cnt[k]}/${tot[k]}</span>`).join('');
+  document.getElementById('start').onchange=e=>{if(e.target.value){S.start=e.target.value;save();all()}};
+}
+
+function cal(){
+  const tn=todayN();let h='';
+  ['N4','N3','N2','N1'].forEach(lv=>{
+    h+=`<div class="lvrow"><div class="lvtag" style="color:${LV[lv]}">${lv}</div><div class="cells">`;
+    DAYS.forEach((d,k)=>{const n=k+1;if(d.lv!==lv)return;
+      h+=`<button class="cell${n===cur?' sel':''}${n===tn?' today':''}${isWk(n)?' wk':''}" data-n="${n}" aria-label="第${n}天"><b>第${n}天</b>${md(dateOf(n))}${S.stamp[n]?'<span class="stamp">済</span>':''}</button>`});
+    h+='</div></div>';
+  });
+  h+='<div class="calnote">虚线框＝周复习日（第7、14、21天）。点格子切换到那一天。</div>';
+  const c=document.getElementById('cal');c.innerHTML=h;
+  c.querySelectorAll('.cell').forEach(b=>b.onclick=()=>{location.hash='day-'+b.dataset.n});
+}
+
+function gcard(i,withChk){
+  const x=I[i];
+  return `<div class="g${S.learned[i]?' ok':''}" id="g${i}">
+  <div class="gt jp">${esc(x[1])}</div><div class="cj">接续：${esc(x[2])}</div>
+  <div class="mean">${esc(x[3])}</div>
+  <div class="ex"><div class="j">${esc(x[4])}</div><div class="z">${esc(x[5])}</div></div>
+  ${withChk?`<label class="chk"><input type="checkbox" id="l${i}" data-i="${i}"${S.learned[i]?' checked':''}> 学会了</label>`:''}</div>`;
+}
+
+function day(){
+  const n=cur,d=DAYS[n-1],st=status(n);
+  let h=`<div class="dayhead"><h2>第${n}天</h2><span class="pill" style="background:${LV[d.lv]}">${esc(d.sub)}</span><span class="hint" style="margin:0">${md(dateOf(n))} · 新语法 ${d.items.length} 条</span>
+  <div class="nav"><button id="prev"${n<=1?' disabled':''}>← 前一天</button><button id="next"${n>=N?' disabled':''}>后一天 →</button></div></div>`;
+  // review
+  if(n>1){
+    const prev=DAYS[n-2].items,order=seeded(prev,n),shown=Math.min(prev.length,S.more[n]||REQ);
+    h+=`<section><h3>① 复习昨天：造句 <span class="hint" style="margin:0">已写 ${st.answered}/${prev.length}，打卡至少 ${st.need} 句</span></h3>
+    <p class="hint">用指定的语法把中文句子说成日语。写完可以展开参考答案，或请 Claude 批改（独立网站上会改成“复制批改提示词”，粘贴到 Claude 对话里）。</p><div class="grid">`;
+    order.slice(0,shown).forEach(i=>{const x=I[i];
+      h+=`<div class="g"><div class="gt jp">${esc(x[1])}</div><div class="cj">${esc(x[3])}</div>
+      <div class="q">${esc(x[6])}</div>
+      <textarea id="a${i}" data-i="${i}" lang="ja" placeholder="用「${esc(x[1])}」写日语">${esc(S.ans[i]||'')}</textarea>
+      <details><summary>参考答案</summary><div class="ex"><div class="j">${esc(x[7])}</div></div></details>
+      <div class="row"><button data-ai="${i}" class="ai" hidden>请 Claude 批改</button><button data-cp="${i}" class="cp">复制批改提示词</button></div>
+      <div class="aiout" id="o${i}"${S.ai[i]?'':' hidden'}>${esc(S.ai[i]||'')}</div></div>`});
+    h+='</div>';
+    if(shown<prev.length)h+=`<div class="row"><button id="more">再来 10 题（还有 ${prev.length-shown} 题）</button></div>`;
+    h+='</section>';
+  }
+  // new
+  h+=`<section><h3>${n>1?'②':'①'} 今天的新语法 <span class="hint" style="margin:0">已学会 ${st.learned}/${d.items.length}</span></h3>
+  <p class="hint">读接续、意思和例句，理解了就勾“学会了”。</p><div class="row" style="margin-bottom:12px"><button id="allok">全部标记为学会了</button></div><div class="grid">`;
+  d.items.forEach(i=>h+=gcard(i,true));
+  h+='</div></section>';
+  // weekly
+  if(isWk(n)){
+    const w=wkItems(n),r=S.wk[n]||{},left=w.filter(i=>!(i in r));
+    h+=`<section><h3>${n>1?'③':'②'} 周复习 <span class="hint" style="margin:0">${w.length-left.length}/${w.length}</span></h3>
+    <p class="hint">本周前6天学过的语法加上错题本里的旧语法，一张张过。先自己回想意思，再翻开看。答“没记住”的会进错题本。</p>
+    <div class="prog"><i style="width:${w.length?(w.length-left.length)/w.length*100:100}%"></i></div>`;
+    if(left.length){const i=left[0],x=I[i];
+      h+=`<div class="g flash"><div class="cj">${esc(x[0])}</div><div class="gt jp">${esc(x[1])}</div>
+      <div id="fb" hidden><div class="cj">接续：${esc(x[2])}</div><div class="mean">${esc(x[3])}</div><div class="ex"><div class="j">${esc(x[4])}</div><div class="z">${esc(x[5])}</div></div></div>
+      <div class="row" style="justify-content:center"><button class="pri" id="flip">翻开看答案</button><button id="ok" data-i="${i}" hidden>记住了</button><button class="red" id="ng" data-i="${i}" hidden>没记住</button></div></div>`;
+    }else h+=`<div class="g">本周复习完成：记住 ${w.filter(i=>r[i]===1).length} 条，没记住 ${w.filter(i=>r[i]===0).length} 条。<div class="row"><button id="wkreset">重新过一遍</button></div></div>`;
+    h+='</section>';
+  }
+  // stamp
+  h+=`<section>`;
+  if(S.stamp[n])h+=`<div class="done"><div class="bigstamp">打卡<br>済</div><div><b style="font-size:20px">第${n}天已打卡</b><div class="hint">${esc(S.stamp[n])}</div><button id="unstamp">撤销打卡</button></div></div>`;
+  else h+=`<div class="done"><div>${st.todo.length?'<b>打卡前还差：</b><ul class="todo">'+st.todo.map(t=>'<li>'+t+'</li>').join('')+'</ul>':'<b>今天的任务都完成了！</b>'}</div><button class="red" id="stampbtn" style="margin-left:auto;font-size:18px;padding:12px 26px"${st.todo.length?' disabled':''}>盖章打卡</button></div>`;
+  h+='</section>';
+  const el=document.getElementById('day');el.innerHTML=h;
+  bind(el,n);
+  if(sample){el.querySelectorAll('.ai').forEach(r=>r.hidden=false);el.querySelectorAll('.cp').forEach(r=>r.hidden=true)}
+}
+
+function bind(el,n){
+  const q=s=>el.querySelector(s);
+  q('#prev')&&(q('#prev').onclick=()=>location.hash='day-'+(n-1));
+  q('#next')&&(q('#next').onclick=()=>location.hash='day-'+(n+1));
+  el.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{const i=c.dataset.i;if(c.checked)S.learned[i]=1;else delete S.learned[i];save();document.getElementById('g'+i).classList.toggle('ok',c.checked);refreshStatus()});
+  el.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{const i=t.dataset.i;if(t.value.trim())S.ans[i]=t.value;else delete S.ans[i];save();refreshStatus()});
+  q('#more')&&(q('#more').onclick=()=>{S.more[n]=(S.more[n]||REQ)+10;save();day()});
+  q('#allok').onclick=()=>{DAYS[n-1].items.forEach(i=>S.learned[i]=1);save();all()};
+  q('#flip')&&(q('#flip').onclick=()=>{q('#fb').hidden=false;q('#flip').hidden=true;q('#ok').hidden=false;q('#ng').hidden=false;q('#ok').focus()});
+  const mark=v=>{const i=+q('#ok').dataset.i;(S.wk[n]=S.wk[n]||{})[i]=v;if(v)delete S.wrong[i];else S.wrong[i]=1;save();day();wrongs()};
+  q('#ok')&&(q('#ok').onclick=()=>mark(1));
+  q('#ng')&&(q('#ng').onclick=()=>mark(0));
+  q('#wkreset')&&(q('#wkreset').onclick=()=>{S.wk[n]={};save();day()});
+  q('#stampbtn')&&(q('#stampbtn').onclick=()=>{const t=new Date();S.stamp[n]='打卡时间：'+ds(t)+' '+pad(t.getHours())+':'+pad(t.getMinutes());save();all()});
+  q('#unstamp')&&(q('#unstamp').onclick=()=>{delete S.stamp[n];save();all()});
+  el.querySelectorAll('[data-ai]').forEach(b=>b.onclick=()=>check(+b.dataset.ai,b));
+  el.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>copyPrompt(+b.dataset.cp));
+}
+
+function refreshStatus(){
+  // re-render only the stamp area and counters cheaply
+  const n=cur,st=status(n),btn=document.getElementById('stampbtn');
+  if(btn){btn.disabled=!!st.todo.length;const box=btn.parentElement.firstElementChild;box.innerHTML=st.todo.length?'<b>打卡前还差：</b><ul class="todo">'+st.todo.map(t=>'<li>'+t+'</li>').join('')+'</ul>':'<b>今天的任务都完成了！</b>'}
+  head();
+}
+
+const mkPrompt=(x,a)=>`你是日语老师，学生母语是中文，正在备考JLPT。请批改学生的造句。\n要求使用的语法：${x[1]}（${x[3]}）\n题目（中文）：${x[6]}\n参考答案：${x[7]}\n学生的句子：${a}\n\n请用中文简短回答（不超过120字）：1) 语法「${x[1]}」用得对不对；2) 指出其他错误；3) 给出一句修改后的正确日语。不要使用Markdown。`;
+async function copyPrompt(i){const x=I[i],a=(S.ans[i]||'').trim(),o=document.getElementById('o'+i);o.hidden=false;if(!a){o.textContent='先写一句再批改吧。';return}const p=mkPrompt(x,a);try{await navigator.clipboard.writeText(p);o.textContent='批改提示词已复制，粘贴到 Claude 对话里就能得到批改。'}catch(e){o.textContent=p}}
+async function check(i,b){
+  const x=I[i],a=(S.ans[i]||'').trim(),o=document.getElementById('o'+i);
+  if(!a){o.hidden=false;o.textContent='先写一句再批改吧。';return}
+  b.disabled=true;o.hidden=false;o.textContent='批改中…';
+  const p=mkPrompt(x,a);
+  try{const r=await sample(p,{modelTier:'quick',cache:false,onText:({text})=>{o.textContent=text}});o.textContent=r.text;S.ai[i]=r.text;save()}
+  catch(e){o.textContent=e&&e.code==='not_granted'?'没有获得批改权限。':(e&&e.code==='rate_limited'?'批改太频繁了，稍后再试。':'批改失败，请稍后再试。')}
+  b.disabled=false;
+}
+
+function wrongs(){
+  const w=Object.keys(S.wrong).map(Number).sort((a,b)=>a-b);
+  document.getElementById('wrongs').innerHTML=`<h3>错题本 <span class="hint" style="margin:0">${w.length} 条</span></h3><p class="hint">周复习里答“没记住”的语法会进这里，下一次周复习会再考；答“记住了”就会移出。</p>`+
+  (w.length?'<div class="wl">'+w.map(i=>`<span title="${esc(I[i][3])}">${esc(I[i][0])} ${esc(I[i][1])}</span>`).join('')+'</div>':'<p class="hint">暂时没有。</p>');
+}
+
+function all(){head();cal();day();wrongs()}
+function route(){
+  const m=/^#day-(\d+)$/.exec(location.hash);let n=m?+m[1]:0;
+  if(!(n>=1&&n<=N)){const tn=todayN();n=tn>=1&&tn<=N?tn:1;for(let k=1;k<=N;k++)if(!S.stamp[k]){n=Math.min(n,k);break}}
+  cur=n;all();if(m)document.getElementById('day').scrollIntoView({block:'start'});
+}
+addEventListener('hashchange',route);
+
+document.getElementById('exp').onclick=async()=>{const s=btoa(unescape(encodeURIComponent(JSON.stringify(S))));document.getElementById('btxt').value=s;const m=document.getElementById('bmsg');try{await navigator.clipboard.writeText(s);m.textContent='已复制到剪贴板。'}catch(e){m.textContent='已放到下方文本框，请手动全选复制。'}};
+document.getElementById('imp').onclick=()=>{const m=document.getElementById('bmsg');try{const t=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('btxt').value.trim()))));if(!t||typeof t!=='object'||!t.start)throw 0;S=Object.assign({start:today,stamp:{},learned:{},ans:{},wrong:{},wk:{},more:{},ai:{}},t);save();route();m.textContent='导入成功。'}catch(e){m.textContent='备份码不对，请检查是否完整。'}};
+
+const h=window.claude&&window.claude.hot;
+if(h){h.snapshot(()=>S);h.ready(d=>{if(d&&d.start){S=Object.assign(S,d)}route()})}else route();
+window.claude?.use?.('sample').then(s=>{if(s){sample=s;document.querySelectorAll('.ai').forEach(r=>r.hidden=false);document.querySelectorAll('.cp').forEach(r=>r.hidden=true)}}).catch(()=>{});
+}
+</script>
+</body>
+</html>

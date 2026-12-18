@@ -45,7 +45,7 @@ footer{color:var(--mute);font-size:13px;padding:24px 0 40px;border-top:1px solid
 <body>
 <header><div class="wrap">
 <h1>日语打卡</h1>
-<p>为明年就活打底：语法 22 天走完 N4–N1，单词按词性分三本，每天 100 个。</p>
+<p>为明年就活打底：语法 22 天走完 N4–N1，单词按词性分三本，每天 100 个；精听每天 1 小时。</p>
 <div class="sum" id="sum"></div>
 </div></header>
 <main class="wrap">
@@ -53,14 +53,17 @@ footer{color:var(--mute);font-size:13px;padding:24px 0 40px;border-top:1px solid
 <div class="grid" id="g"></div>
 <h2>单词 <small>N4–N1 · 按词性分三本，可以分开进行</small></h2>
 <div class="grid" id="v"></div>
+<h2>听力 <small>N1・EJU 难度 · 听一句写一句</small></h2>
+<div class="grid" id="l"></div>
 </main>
-<div class="wrap"><footer>每一本的进度分别保存，互不影响。语法清单参考 riyubao.jp；单词来自 egg rolls 的 JLPT 单词卡组（CC BY-NC 4.0）。</footer></div>
+<div class="wrap"><footer>每一本的进度分别保存，互不影响。语法清单参考 riyubao.jp；单词来自 egg rolls 的 JLPT 单词卡组（CC BY-NC 4.0）。听力材料为本站自编。</footer></div>
 <script>
 {
 const T=[
   {box:'g',href:'grammar.html',key:'jlpt-daka-v1',big:'文法',name:'语法打卡',desc:'474 条语法 · 22 天 · 每天造句复习，每 7 天周复习',days:22,unit:'条',total:474,count:s=>Object.keys(s.learned||{}).length,word:'已学会',col:'var(--n3)'},
   {box:'v',href:'verb.html',key:'jlpt-tango-verb-v1',big:'動詞',name:'动词',desc:'1599 个 · 16 天 · 如 届ける、促す',days:16,unit:'个',total:1599,sz:[99,100,100,99,100,100,99,100,100,99,100,100,99,100,100,100],col:'var(--n3)'},
   {box:'v',href:'adv.html',key:'jlpt-tango-adv-v1',big:'副詞',name:'副词',desc:'563 个 · 6 天 · 如 しっかり、すっかり',days:6,unit:'个',total:563,sz:[93,94,94,94,94,94],col:'var(--n4)'},
+  {box:'l',href:'choukai.html',key:'jlpt-choukai-v1',big:'精聴',name:'精听',desc:'489 句 · 14 天 · 每天 4 段约 1 小时：讲课、对话、新闻、求职',days:14,unit:'句',total:489,count:s=>Object.keys(s.done||{}).length,word:'已听写',col:'var(--n1)'},
   {box:'v',href:'suru.html',key:'jlpt-tango-suru-v1',big:'する',name:'する名词',desc:'1948 个 · 20 天 · 如 勉強する、案内する',days:20,unit:'个',total:1948,sz:[97,97,98,97,98,97,97,98,97,98,97,97,98,97,98,97,97,98,97,98],col:'var(--n2)'},
 ];
 const pad=n=>String(n).padStart(2,'0');
@@ -82,7 +85,7 @@ T.forEach(t=>{
   <div class="st"><span>已打卡 ${st}/${t.days} 天 · ${t.word||'已背'} ${done} ${t.unit}</span><span class="go">${next} →</span></div>${stampedToday?'<div class="stamp">今日<br>済</div>':''}`;
   document.getElementById(t.box).appendChild(a);
 });
-document.getElementById('sum').innerHTML=[[stamps,'累计打卡天数'],[dueToday,'今天还没打卡的本子'],['4,580','语法＋单词总量']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+document.getElementById('sum').innerHTML=[[stamps,'累计打卡天数'],[dueToday,'今天还没打卡的本子'],['5,069','语法＋单词＋听力句数']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
 }
 </script>
 </body>

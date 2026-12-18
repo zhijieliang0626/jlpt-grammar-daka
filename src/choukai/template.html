@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N1・EJU 精听打卡</title>
+<meta name="claude:search" content="日语精听打卡页面，难度接近JLPT N1和EJU听解。每天约35句、4段材料：EJU风格讲课、对话、新闻、求职场景。听一句写一句，可以反复听、放慢速度，写完对答案，看注音和中文，没听懂的句子进难句本，第二天先重听难句再打卡。另有外部音频精听工具，可以放JASSO公开的EJU真题音频。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f4ec,#10151f);--card:light-dark(#fffdf8,#18202d);--ink:light-dark(#1b2433,#e8e6df);--mute:light-dark(#5d6675,#9aa3b2);
+--ai:light-dark(#1f3a5f,#2a4a75);--aitx:#f7f4ec;--red:light-dark(#c8342a,#ff6b5e);--line:light-dark(#e2dccd,#2b3546);--soft:light-dark(#efe9da,#202a3a);
+--ok:light-dark(#2e7d5b,#5fc79a);--gold:light-dark(#b7791f,#f0b84a);
+--n4:#3d8b6e;--n3:#2f6fb0;--n2:#8a5cc2;--n1:#c8342a;
+--jp:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;--zh:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--zh);overflow-x:clip}
+.jp{font-family:var(--jp)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.topnav{background:var(--ai);color:var(--aitx);border-bottom:1px solid rgba(255,255,255,.15)}
+.topnav .wrap{display:flex;gap:4px 14px;flex-wrap:wrap;align-items:center;min-height:48px;font-size:15px}
+.topnav a{color:inherit;text-decoration:none;opacity:.75;padding:10px 2px}
+.topnav a[aria-current]{opacity:1;font-weight:700;border-bottom:2px solid var(--aitx)}
+.topnav a:first-child{opacity:1;font-weight:700;margin-right:auto}
+header{background:var(--ai);color:var(--aitx);padding:28px 0 22px}
+h1{font:900 clamp(30px,5vw,46px)/1.08 var(--jp);margin:0 0 6px}
+.sub{opacity:.85;margin:0 0 18px;max-width:680px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-end}
+.stat b{display:block;font:900 30px/1 var(--jp)}
+.stat span{font-size:13px;opacity:.8}
+.startbox{margin-left:auto;font-size:14px}
+.startbox input{font:16px var(--zh);padding:6px 8px;border-radius:6px;border:0;margin-left:6px}
+.cal{background:var(--soft);border-bottom:1px solid var(--line)}
+.cal .wrap{display:flex;gap:6px;overflow-x:auto;padding:12px 16px}
+.cal a{flex:none;width:52px;text-align:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 0 4px;font-size:12px;line-height:1.3;position:relative}
+.cal a b{display:block;font:900 18px/1.1 var(--jp)}
+.cal a[aria-current]{border:2px solid var(--ai);background:var(--ai);color:var(--aitx)}
+.cal a.st::after{content:"済";position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font:700 11px/20px var(--jp)}
+.cal a.td{outline:2px dashed var(--gold);outline-offset:1px}
+main{padding:18px 0 10px}
+h2{font:900 24px/1.25 var(--jp);margin:22px 0 6px}
+h3{font:700 18px/1.3 var(--zh);margin:18px 0 8px}
+.hint{color:var(--mute);font-size:14px}
+button{font:15px var(--zh);padding:9px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:42px}
+button:hover{border-color:var(--ai)}
+button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.pri{background:var(--ai);color:var(--aitx);border-color:var(--ai);font-weight:700}
+button.ok{background:var(--ok);color:#fff;border-color:var(--ok);font-weight:700}
+button.bad{border-color:var(--red);color:var(--red);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+textarea,select,input[type=url],input[type=text]{font:18px/1.6 var(--jp);width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+select{font:15px var(--zh);width:auto;max-width:100%}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.pc{text-align:left;display:block;padding:12px 14px;border-radius:12px;border-left:6px solid var(--k);min-height:0;line-height:1.45}
+.pc b{display:block;font:700 16px var(--jp)}
+.pc small{color:var(--mute)}
+.pc[aria-current]{border-color:var(--k);box-shadow:0 0 0 2px var(--k)}
+.pc .pr{height:5px;background:var(--soft);border-radius:3px;margin-top:8px;overflow:hidden}
+.pc .pr i{display:block;height:100%;background:var(--k)}
+.tag{display:inline-block;font:700 12px var(--zh);padding:1px 8px;border-radius:20px;background:var(--k);color:#fff;vertical-align:2px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}
+.pl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.big{width:72px;height:72px;border-radius:50%;font-size:28px;padding:0;background:var(--ai);color:var(--aitx);border:0}
+.spk{font:700 14px var(--zh);padding:2px 10px;border-radius:20px;background:var(--soft)}
+.cnt{color:var(--mute);font-size:14px}
+.res{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+.diff{font:20px/1.9 var(--jp);word-break:break-all}
+.diff .m{color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent);border-radius:3px;text-decoration:underline}
+.diff .x{color:var(--mute);text-decoration:line-through}
+.orig{font:22px/2.1 var(--jp);margin:6px 0 2px}
+rt{font-size:.5em;color:var(--mute);font-family:var(--jp)}
+.zh{color:var(--mute)}
+.score{font:900 28px/1 var(--jp)}
+.lines{margin:10px 0 0;padding-left:0;list-style:none}
+.lines li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.lines li .s{flex:none;font:700 13px var(--zh);color:var(--mute);width:24px;padding-top:4px}
+.lines li div{flex:1}
+.lines .jp{font-size:18px;line-height:2}
+.mini{min-height:34px;padding:4px 10px;font-size:13px}
+.done{border:2px solid var(--line);border-radius:12px;padding:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--card);margin-top:14px}
+.bigstamp{width:96px;height:96px;border:5px solid var(--red);border-radius:50%;color:var(--red);font:900 22px/1.1 var(--jp);display:grid;place-items:center;transform:rotate(-12deg);text-align:center;flex:none}
+.todo{margin:0;padding-left:20px;color:var(--mute)}
+.todo .y{color:var(--ok)}
+.empty{background:var(--soft);border-radius:10px;padding:12px 14px;color:var(--mute)}
+kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--soft)}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:700}
+.links li{margin:6px 0}
+a{color:var(--n3)}
+footer{color:var(--mute);font-size:13px;padding:24px 0 40px;border-top:1px solid var(--line);margin-top:28px}
+.warn{background:color-mix(in srgb,var(--gold) 18%,transparent);border-radius:10px;padding:10px 14px;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="topnav"><div class="wrap"><a href="index.html">← 目录</a><a href="grammar.html">语法</a><a href="verb.html">动词</a><a href="adv.html">副词</a><a href="suru.html">する名词</a><a href="choukai.html" aria-current="page">精听</a></div></nav>
+<header><div class="wrap">
+<h1>N1・EJU 精听打卡</h1>
+<p class="sub">听一句，写一句，听不懂就再听，直到听懂为止。每天 4 段、约 35 句，大约 1 小时。没听懂的句子进难句本，第二天先重听再打卡。</p>
+<div class="stats" id="stats"></div>
+</div></header>
+<div class="cal"><div class="wrap" id="cal"></div></div>
+<main class="wrap" id="day"><p class="hint">正在加载听力材料…</p></main>
+<div class="wrap">
+
+<section>
+<h2>声音设置</h2>
+<p class="hint">句子由你设备上的日语语音朗读。电脑上用 Edge 浏览器能用到微软的「Nanami / Keita」自然语音，Mac 和 iPhone 可以在系统设置里下载「Kyoko / Otoya（增强版）」，听感最接近真人。</p>
+<div class="row" style="margin-top:8px">
+<label>女声 <select id="vF"></select></label>
+<label>男声 <select id="vM"></select></label>
+<label>语速 <select id="rate"><option value="0.8">0.8 慢</option><option value="0.9">0.9</option><option value="1" selected>1.0 正常</option><option value="1.1">1.1 考试</option><option value="1.2">1.2 快</option></select></label>
+<button id="vtest">试听</button>
+</div>
+<p class="warn" id="novoice" hidden>这个浏览器没找到日语语音，句子读不出来。请换 Edge / Chrome / Safari，或在系统设置里添加日语语音后刷新。</p>
+</section>
+
+<section>
+<h2>真题音频精听</h2>
+<p class="hint">EJU 和 JLPT 的官方真题音频不能搬进这个网站，但可以在这里直接播放官方网站上的 mp3，配合官方的 PDF 原文做精听。复制 mp3 链接贴进来，或选一个下载好的音频文件。在 Claude 里打开本页时外部链接放不出来，请先把 mp3 下载到电脑，再点“选择文件”。</p>
+<div class="box">
+<div class="row"><input type="url" id="xurl" placeholder="粘贴 mp3 链接，例如 JASSO 真题页里的聴解音频" style="flex:1 1 320px"><button id="xload">载入</button><label class="row" style="gap:4px"><input type="file" id="xfile" accept="audio/*" style="font-size:14px;max-width:220px"></label></div>
+<audio id="xa" controls style="width:100%;margin-top:12px" preload="metadata"></audio>
+<div class="row" style="margin-top:10px">
+<button id="xb3">⟲ 退 3 秒 <kbd>←</kbd></button><button id="xp">▶/⏸ <kbd>空格</kbd></button><button id="xf3">进 3 秒 <kbd>→</kbd></button>
+<button id="xA">设起点 A</button><button id="xB">设终点 B</button><button id="xAB">从 A 播到 B <kbd>R</kbd></button>
+<label>速度 <select id="xrate"><option>0.75</option><option>0.9</option><option selected>1</option><option>1.1</option></select></label>
+<span class="hint" id="xab"></span>
+</div>
+<p class="hint" style="margin-top:8px">做法：听一小段 → 按 B 停 → 在下面写 → 按 R 重听这一段 → 写完再对照官方 PDF 原文。</p>
+<textarea id="xnote" rows="4" placeholder="在这里写听到的句子（会自动保存在这个浏览器）"></textarea>
+</div>
+<ul class="links">
+<li><a href="https://www.jasso.go.jp/ryugaku/eju/examinee/pastpaper_sample/pastpaper_2018_1.html" target="_blank" rel="noopener">JASSO・EJU 真题（2018年第1回）</a>：聴解、聴読解每题都有 mp3 和原文 PDF；同一页面能切换到其他年份。仅限个人学习使用。</li>
+<li><a href="https://www.jlpt.jp/samples/sample2018/pdf/N1script.pdf" target="_blank" rel="noopener">JLPT N1 官方样题听力原文（PDF）</a>，题目在 <a href="https://www.jlpt.jp/samples/sample2018/pdf/N1L.pdf" target="_blank" rel="noopener">N1L.pdf</a>。</li>
+<li><a href="https://cuckoo.js.ila.titech.ac.jp/~yamagen/d4ev5/" target="_blank" rel="noopener">東京科学大学（原東工大）Dictation for Every Day</a>：每天 10 句的听写网站，比 N1 简单，适合热身。</li>
+</ul>
+</section>
+
+<section id="backup">
+<h2>保存与备份</h2>
+<p class="hint" id="syncmsg">进度保存在这个浏览器里。换设备或清缓存前，先复制备份码，到新设备粘贴导入。</p>
+<div class="row"><button id="exp">复制备份码</button><button id="imp">导入备份码</button><span id="bmsg" class="hint"></span></div>
+<textarea id="btxt" placeholder="在这里粘贴备份码后点“导入备份码”" style="margin-top:8px;font-size:14px"></textarea>
+</section>
+<footer>听力材料是为这个网站新写的，难度和题型参照 JLPT N1 与 EJU 聴解（讲课、对话、新闻），另加了求职场景。注音由程序自动生成，个别读音可能不准，以听到的为准。</footer>
+</div>
+
+<script>
+{
+const K='jlpt-choukai-v1';
+const TY={'講義':['EJU 讲课','var(--n1)'],'対話':['对话','var(--n3)'],'ニュース':['新闻','var(--n2)'],'就活':['求职','var(--n4)']};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const today=ds(new Date());
+const fresh=()=>({start:today,stamp:{},done:{},hard:{},rev:{},min:{},plays:{},vF:'',vM:'',rate:'1',_t:0});
+let S=fresh();
+try{const t=JSON.parse(localStorage.getItem(K)||'null');if(t)S=Object.assign(S,t)}catch(e){}
+let D=[],N=0,cur=1,ref=null,wTimer=0,curP=0,curL=0,mode='p',checked=null,lastAct=0;
+const $=id=>document.getElementById(id);
+
+function save(){
+  S._t=Date.now();
+  try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+  if(ref){clearTimeout(wTimer);wTimer=setTimeout(()=>{ref.set({s:JSON.stringify(S),t:S._t}).then(()=>syncNote(true)).catch(()=>syncNote(false))},1500)}
+}
+function syncNote(ok){$('syncmsg').textContent=ok?'进度已自动保存到你的 Claude 账号，换设备打开这个页面也能接着练。备份码可以留一份以防万一。':'自动同步暂时失败，进度先保存在这个浏览器里。可以复制备份码留底。'}
+const todayN=()=>Math.round((pd(today)-pd(S.start))/864e5)+1;
+const dateOf=n=>{const d=pd(S.start);d.setDate(d.getDate()+n-1);return d};
+const md=d=>(d.getMonth()+1)+'/'+d.getDate();
+const id=(n,p,l)=>n+'-'+p+'-'+l;
+const lineOf=k=>{const[n,p,l]=k.split('-').map(Number);return D[n-1]&&D[n-1].p[p]&&D[n-1].p[p].l[l]};
+
+// 计时：有操作就累计，间隔超过 2 分钟不算
+function tick(){const now=Date.now();if(lastAct&&now-lastAct<120000){S.min[today]=(S.min[today]||0)+(now-lastAct)/60000}lastAct=now}
+
+// ---------- 语音 ----------
+const SY=window.speechSynthesis;let VO=[];
+const rank=v=>(/Natural|Online|Neural|Enhanced|Premium|拡張|高品質/i.test(v.name)?4:0)+(/Google/.test(v.name)?2:0)+(v.localService?0:1);
+const isM=v=>/Otoya|Keita|Ichiro|Hattori|Daichi|Naoki|male|男/i.test(v.name)&&!/female/i.test(v.name);
+function loadVoices(){
+  if(!SY)return;VO=SY.getVoices().filter(v=>/^ja/i.test(v.lang)).sort((a,b)=>rank(b)-rank(a));
+  $('novoice').hidden=VO.length>0;
+  const fill=(sel,want)=>{const pref=VO.filter(v=>isM(v)===want).concat(VO.filter(v=>isM(v)!==want));
+    sel.innerHTML=pref.map(v=>`<option value="${esc(v.name)}">${esc(v.name)}</option>`).join('');
+    const k=want?S.vM:S.vF;if(k&&VO.some(v=>v.name===k))sel.value=k};
+  fill($('vF'),false);fill($('vM'),true);$('rate').value=S.rate||'1';
+}
+if(SY){loadVoices();SY.onvoiceschanged=loadVoices}else $('novoice').hidden=false;
+function speak(text,s,rate,onend){
+  if(!SY)return;SY.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';
+  const name=s==='M'?$('vM').value:$('vF').value;const v=VO.find(x=>x.name===name);if(v)u.voice=v;
+  u.rate=+(rate||S.rate||1);
+  // 只有一个声音时，男声把音调压低一点
+  if(s==='M'&&$('vM').value===$('vF').value)u.pitch=.75;
+  if(onend)u.onend=onend;
+  SY.speak(u);
+}
+$('vF').onchange=e=>{S.vF=e.target.value;save()};$('vM').onchange=e=>{S.vM=e.target.value;save()};$('rate').onchange=e=>{S.rate=e.target.value;save()};
+$('vtest').onclick=()=>speak('女の声です。',"F",0,()=>speak('男の声です。','M'));
+
+// ---------- 比对 ----------
+const kata2hira=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const norm=s=>kata2hira(s.normalize('NFKC')).replace(/[\s、。，．,.!?！？「」『』（）()・…ー〜~"'“”‘’：:；;]/g,'');
+function lcs(a,b){
+  const n=a.length,m=b.length,T=Array.from({length:n+1},()=>new Uint16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)T[i][j]=a[i]===b[j]?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
+  // 标出原文中被听漏/写错的字
+  const hit=new Array(n).fill(false);let i=0,j=0;
+  while(i<n&&j<m){if(a[i]===b[j]){hit[i]=true;i++;j++}else if(T[i+1][j]>=T[i][j+1])i++;else j++}
+  return{len:T[0][0],hit};
+}
+function compare(L,inp){
+  const u=norm(inp),A=norm(L.jp),B=norm(L.k);
+  const r1=lcs([...A],[...u]),r2=lcs([...B],[...u]);
+  const s1=2*r1.len/(A.length+u.length||1),s2=2*r2.len/(B.length+u.length||1);
+  return s2>s1+.02?{score:s2,src:[...B],hit:r2.hit,kana:true}:{score:s1,src:[...A],hit:r1.hit,kana:false};
+}
+const rubyHTML=L=>L.r.map(x=>x.length>1?`<ruby>${esc(x[0])}<rt>${esc(x[1])}</rt></ruby>`:esc(x[0])).join('');
+const SPK={F:'女の人',M:'男の人'};
+
+// ---------- 页面 ----------
+function stats(){
+  const st=Object.keys(S.stamp).length,dn=Object.keys(S.done).length,hd=Object.keys(S.hard).filter(k=>!S.hard[k].ok).length;
+  const tot=D.reduce((a,d)=>a+d.p.reduce((b,p)=>b+p.l.length,0),0);
+  $('stats').innerHTML=[[st+' / '+N,'已打卡天数'],[dn+' / '+tot,'已听写句数'],[hd,'难句本里还没攻克'],[Math.round(S.min[today]||0)+' 分','今天已练']].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('')+
+  `<label class="startbox">开始日期<input type="date" id="start" value="${S.start}"></label>`;
+  $('start').onchange=e=>{if(e.target.value){S.start=e.target.value;save();all()}};
+}
+function cal(){
+  const tn=todayN();
+  $('cal').innerHTML=D.map((d,i)=>{const n=i+1;return `<a href="#day-${n}" class="${S.stamp[n]?'st':''} ${n===tn?'td':''}" ${n===cur?'aria-current="page"':''}>第<b>${n}</b>${md(dateOf(n))}</a>`}).join('');
+}
+const pDone=(n,p)=>D[n-1].p[p].l.every((_,l)=>S.done[id(n,p,l)]);
+const revList=n=>n>1?Object.keys(S.hard).filter(k=>k.startsWith((n-1)+'-')):[];
+function dayStatus(n){
+  const ps=D[n-1].p.map((_,p)=>pDone(n,p)),rv=revList(n),rd=rv.filter(k=>S.rev[n+'|'+k]);
+  return{ps,allP:ps.every(Boolean),rv,rd,revOK:rd.length===rv.length};
+}
+
+function all(){stats();cal();day()}
+function day(){
+  const n=cur,d=D[n-1],st=dayStatus(n),M=$('day');
+  let h=`<h2>第 ${n} 天 <span class="hint" style="font:400 15px var(--zh)">${md(dateOf(n))} · ${d.p.reduce((a,p)=>a+p.l.length,0)} 句</span></h2>`;
+  if(st.rv.length)h+=`<h3>① 先重听昨天的难句（${st.rd.length}/${st.rv.length}）</h3><div class="plist"><button class="pc" data-rev style="--k:var(--red)" ${mode==='r'?'aria-current="true"':''}><b>昨天的难句</b><small>${st.rv.length} 句 · 再听写一遍</small><div class="pr"><i style="width:${st.rd.length/st.rv.length*100}%"></i></div></button></div>`;
+  h+=`<h3>${st.rv.length?'② ':''}今天的 4 段材料</h3><div class="plist">`+d.p.map((p,i)=>{const c=p.l.filter((_,l)=>S.done[id(n,i,l)]).length;
+    return `<button class="pc" data-p="${i}" style="--k:${TY[p.type][1]}" ${mode==='p'&&curP===i?'aria-current="true"':''}><span class="tag">${TY[p.type][0]}</span><b class="jp">${esc(p.title)}</b><small>${esc(p.zh)} · ${c}/${p.l.length}</small><div class="pr"><i style="width:${c/p.l.length*100}%"></i></div></button>`}).join('')+`</div>`;
+  h+=`<div id="player"></div><div id="stampbox"></div>`;
+  M.innerHTML=h;
+  M.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{mode='p';curP=+b.dataset.p;curL=firstTodo();checked=null;day();$('player').scrollIntoView({block:'nearest'})});
+  const rb=M.querySelector('[data-rev]');if(rb)rb.onclick=()=>{mode='r';curL=Math.max(0,revList(cur).findIndex(k=>!S.rev[cur+'|'+k]));checked=null;day();$('player').scrollIntoView({block:'nearest'})};
+  player();stampBox();
+}
+function firstTodo(){const p=D[cur-1].p[curP];const i=p.l.findIndex((_,l)=>!S.done[id(cur,curP,l)]);return i<0?0:i}
+function curItem(){
+  if(mode==='r'){const rv=revList(cur);if(!rv.length){mode='p';return curItem()}curL=Math.min(curL,rv.length-1);const k=rv[curL];return{k,L:lineOf(k),i:curL,tot:rv.length,label:'昨天的难句',doneKey:cur+'|'+k,done:!!S.rev[cur+'|'+k]}}
+  const p=D[cur-1].p[curP];const k=id(cur,curP,curL);return{k,L:p.l[curL],i:curL,tot:p.l.length,label:p.title,p,doneKey:k,done:!!S.done[k]};
+}
+function player(){
+  const it=curItem(),L=it.L,P=$('player');if(!L){P.innerHTML='';return}
+  const plays=S.plays[it.k]||0;
+  let h=`<div class="box"><div class="row" style="justify-content:space-between"><b class="jp">${esc(it.label)}</b><span class="cnt">第 ${it.i+1} / ${it.tot} 句${it.done?' · 已完成':''}</span></div>
+  <div class="pl" style="margin-top:12px"><button class="big" id="play" aria-label="播放这一句">▶</button>
+  <div><span class="spk">${SPK[L.s]||''}</span><div class="cnt" style="margin-top:6px">已听 <b id="pc">${plays}</b> 次 · <kbd>Ctrl</kbd>+<kbd>空格</kbd> 播放 · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> 对答案</div></div>
+  <div class="row" style="margin-left:auto"><button id="slow">🐢 慢速 0.75</button><button id="hint">看中文提示</button></div></div>
+  <p class="zh" id="hz" hidden>${esc(L.zh)}</p>
+  <textarea id="inp" rows="2" placeholder="把听到的这一句写下来，汉字、假名都可以" lang="ja">${esc((checked&&checked.k===it.k&&checked.inp)||'')}</textarea>
+  <div class="row" style="margin-top:10px"><button class="pri" id="chk">对答案</button><button id="giveup">实在听不出，直接看原文</button>
+  <span style="margin-left:auto" class="row"><button id="prev" class="mini">← 上一句</button><button id="next" class="mini">下一句 →</button></span></div>
+  <div id="res"></div></div>`;
+  if(mode==='p'&&pDone(cur,curP))h+=passageAll();
+  P.innerHTML=h;
+  $('play').onclick=()=>play();$('slow').onclick=()=>play(.75);
+  $('hint').onclick=()=>{$('hz').hidden=false};
+  $('chk').onclick=()=>check(false);$('giveup').onclick=()=>check(true);
+  $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+  $('inp').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();check(false)}};
+  if(checked&&checked.k===it.k)showRes(it,checked);
+  const pa=$('pall');if(pa)pa.onclick=playAll;
+  const pn=$('pnext');if(pn)pn.onclick=()=>{curP++;curL=firstTodo();checked=null;day();$('player').scrollIntoView({block:'nearest'})};
+  P.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{const l=D[cur-1].p[curP].l[+b.dataset.say];speak(l.jp,l.s)});
+}
+function play(rate){tick();const it=curItem();S.plays[it.k]=(S.plays[it.k]||0)+1;$('pc').textContent=S.plays[it.k];save();speak(it.L.jp,it.L.s,rate)}
+function check(give){
+  tick();const it=curItem(),inp=$('inp').value;
+  if(!give&&!norm(inp)){$('inp').focus();return}
+  checked=Object.assign({k:it.k,inp,give},give?{score:0,src:[...it.L.jp],hit:[],kana:false}:compare(it.L,inp));
+  showRes(it,checked);
+}
+function showRes(it,c){
+  const L=it.L;
+  const diff=c.give?'':`<div class="diff">${c.src.map((ch,i)=>c.hit[i]?esc(ch):`<span class="m">${esc(ch)}</span>`).join('')}</div><p class="hint" style="margin:2px 0 8px">红色是没写出来或写错的部分${c.kana?'（按读音比对）':''}。汉字和假名写法不同也会标红，听对了就算对。</p>`;
+  const pct=Math.round(c.score*100);
+  $('res').innerHTML=`<div class="res">${c.give?'':`<div class="row" style="gap:14px"><span class="score" style="color:${pct>=90?'var(--ok)':pct>=70?'var(--gold)':'var(--red)'}">${pct}%</span><span class="hint">吻合度</span></div>`}
+  ${diff}<div class="orig jp">${rubyHTML(L)}</div><p class="zh" style="margin:0 0 12px">${esc(L.zh)}</p>
+  <div class="row"><button id="again">再听一遍</button><button class="ok" id="got">听懂了，下一句</button><button class="bad" id="hardb">没听懂，加进难句本</button></div></div>`;
+  $('again').onclick=()=>play();
+  $('got').onclick=()=>finish(false);$('hardb').onclick=()=>finish(true);
+}
+function finish(hard){
+  tick();const it=curItem();
+  if(mode==='r'){S.rev[it.doneKey]=1;if(!hard&&S.hard[it.k])S.hard[it.k].ok=1;if(hard&&S.hard[it.k])S.hard[it.k].ok=0}
+  else{S.done[it.k]=1;if(hard)S.hard[it.k]={d:today,ok:0};else if(S.hard[it.k])delete S.hard[it.k]}
+  checked=null;save();
+  const st=dayStatus(cur);
+  if(mode==='r'){const rv=revList(cur),nx=rv.findIndex(k=>!S.rev[cur+'|'+k]);if(nx<0){mode='p';curP=Math.max(0,st.ps.findIndex(x=>!x));curL=firstTodo()}else curL=nx}
+  else{const p=D[cur-1].p[curP];if(curL<p.l.length-1)curL++;else if(!pDone(cur,curP)){curL=firstTodo()}}
+  all();if($('inp'))$('inp').focus();
+}
+function move(d){const it=curItem();curL=Math.max(0,Math.min(it.tot-1,curL+d));checked=null;player()}
+function passageAll(){
+  const p=D[cur-1].p[curP];
+  return `<div class="box"><div class="row" style="justify-content:space-between"><b>这段全部听写完了 · 最后连起来完整听一遍</b><span class="row"><button class="pri" id="pall">▶ 整段连续播放</button>${curP<D[cur-1].p.length-1?'<button id="pnext">下一段 →</button>':''}</span></div>
+  <ol class="lines">${p.l.map((l,i)=>`<li><span class="s">${SPK[l.s]?SPK[l.s][0]:''}</span><div><div class="jp">${rubyHTML(l)}</div><div class="zh">${esc(l.zh)}</div></div><button class="mini" data-say="${i}" aria-label="播放这一句">▶</button></li>`).join('')}</ol></div>`;
+}
+function playAll(){tick();const l=D[cur-1].p[curP].l;let i=0;const go=()=>{if(i<l.length){const x=l[i++];speak(x.jp,x.s,0,()=>setTimeout(go,350))}};go()}
+function stampBox(){
+  const n=cur,st=dayStatus(n),B=$('stampbox');
+  if(S.stamp[n]){B.innerHTML=`<div class="done"><div class="bigstamp">精聴<br>済</div><div><b>第 ${n} 天已打卡</b><p class="hint" style="margin:4px 0 0">打卡于 ${esc(S.stamp[n])}。今天加进难句本的句子，明天会先拿出来重听。</p></div></div>`;return}
+  const ok=st.allP&&st.revOK;
+  B.innerHTML=`<div class="done"><div><b>打卡条件</b><ul class="todo">
+  ${st.rv.length?`<li class="${st.revOK?'y':''}">${st.revOK?'✓':'○'} 昨天的难句重听完（${st.rd.length}/${st.rv.length}）</li>`:''}
+  ${D[n-1].p.map((p,i)=>`<li class="${st.ps[i]?'y':''}">${st.ps[i]?'✓':'○'} ${TY[p.type][0]}：${esc(p.title)}</li>`).join('')}</ul></div>
+  <button class="pri" id="stampb" ${ok?'':'disabled'} style="margin-left:auto">盖章打卡</button></div>`;
+  $('stampb').onclick=()=>{S.stamp[n]=today;save();all()};
+}
+
+// 快捷键
+addEventListener('keydown',e=>{
+  if(e.target&&e.target.id==='xnote')return;
+  if(e.code==='Space'&&(e.ctrlKey||e.metaKey)&&$('play')){e.preventDefault();play()}
+});
+
+function route(){
+  if(!N)return;
+  const m=/^#day-(\d+)$/.exec(location.hash);let n=m?+m[1]:0;
+  if(!(n>=1&&n<=N)){const tn=todayN();n=tn>=1&&tn<=N?tn:1;for(let k=1;k<=N;k++)if(!S.stamp[k]){n=Math.min(n,k);break}}
+  if(n!==cur){checked=null}cur=n;
+  const st=dayStatus(n);
+  if(st.rv.length&&!st.revOK){mode='r';curL=Math.max(0,st.rv.findIndex(k=>!S.rev[n+'|'+k]))}
+  else{mode='p';curP=Math.max(0,st.ps.findIndex(x=>!x));curL=firstTodo()}
+  all();
+}
+addEventListener('hashchange',route);
+
+// ---------- 外部音频 ----------
+const xa=$('xa');let A=null,B=null,abT=0;
+const fmt=t=>t==null?'—':Math.floor(t/60)+':'+pad(Math.floor(t%60));
+const abTxt=()=>{$('xab').textContent=`A ${fmt(A)} → B ${fmt(B)}`};
+$('xload').onclick=()=>{const u=$('xurl').value.trim();if(/^https:\/\//.test(u)){xa.src=u;A=B=null;abTxt()}};
+xa.onerror=()=>{if(xa.src&&!xa.src.startsWith('blob:'))$('xab').textContent='这个链接放不出来：请把 mp3 下载下来，再用“选择文件”打开。'};
+$('xfile').onchange=e=>{const f=e.target.files[0];if(f){xa.src=URL.createObjectURL(f);A=B=null;abTxt()}};
+$('xb3').onclick=()=>{xa.currentTime=Math.max(0,xa.currentTime-3)};
+$('xf3').onclick=()=>{xa.currentTime+=3};
+$('xp').onclick=()=>{xa.paused?xa.play():xa.pause()};
+$('xA').onclick=()=>{A=xa.currentTime;B=null;abTxt()};
+$('xB').onclick=()=>{B=xa.currentTime;xa.pause();abTxt()};
+$('xAB').onclick=()=>{if(A==null)return;xa.currentTime=A;xa.play()};
+xa.ontimeupdate=()=>{if(A!=null&&B!=null&&B>A&&xa.currentTime>=B&&!xa.paused&&xa.currentTime-B<1){xa.pause();xa.currentTime=B}};
+$('xrate').onchange=e=>{xa.playbackRate=+e.target.value};
+xa.onloadedmetadata=()=>{xa.playbackRate=+$('xrate').value};
+try{$('xnote').value=localStorage.getItem(K+'-note')||''}catch(e){}
+$('xnote').oninput=e=>{try{localStorage.setItem(K+'-note',e.target.value)}catch(_){}};
+addEventListener('keydown',e=>{
+  if(!xa.src||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)&&e.target.id!=='xnote')return;
+  if(e.target.id==='xnote'&&!e.altKey)return;
+  if(e.key==='ArrowLeft'){e.preventDefault();$('xb3').click()}
+  else if(e.key==='ArrowRight'){e.preventDefault();$('xf3').click()}
+  else if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();$('xp').click()}
+  else if(e.key==='r'||e.key==='R'){e.preventDefault();$('xAB').click()}
+});
+
+// ---------- 备份 / 同步 ----------
+$('exp').onclick=async()=>{const s=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('btxt').value=s;try{await navigator.clipboard.writeText(s);$('bmsg').textContent='已复制到剪贴板。'}catch(e){$('bmsg').textContent='已放到下方文本框，请手动全选复制。'}};
+$('imp').onclick=()=>{try{const t=JSON.parse(decodeURIComponent(escape(atob($('btxt').value.trim()))));if(!t||typeof t!=='object'||!t.start)throw 0;S=Object.assign(fresh(),t);save();loadVoices();route();$('bmsg').textContent='导入成功。'}catch(e){$('bmsg').textContent='备份码不对，请检查是否完整。'}};
+async function sync(){
+  try{
+    const [db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);
+    if(!db||!user)return;
+    const uid=await user.id();if(!uid)return;
+    const r=db.doc('data/users/'+uid+'/choukai');
+    const snap=await r.get();
+    if(snap.metadata&&snap.metadata.fromCache)return;
+    const v=snap.exists?snap.data():null;
+    if(v&&v.t>(S._t||0)){S=Object.assign(fresh(),JSON.parse(v.s));try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}ref=r;loadVoices();route()}
+    else{ref=r;if(S._t)save()}
+    syncNote(true);
+  }catch(e){}
+}
+fetch('data-choukai.json').then(r=>r.json()).then(J=>{
+  D=J.days;N=D.length;
+  const h=window.claude&&window.claude.hot;
+  if(h){h.snapshot(()=>S);h.ready(d=>{if(d&&d.start)S=Object.assign(S,d);route()})}else route();
+  sync();
+}).catch(()=>{$('day').innerHTML='<p class="hint">听力材料加载失败，请刷新页面重试。</p>'});
+}
+</script>
+</body>
+</html>
